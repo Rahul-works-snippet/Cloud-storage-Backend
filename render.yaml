@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: clouddrive-backend
+    env: node
+    plan: free
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: DATABASE_URL
+        scope: build
+        sync: false
+      - key: JWT_SECRET
+        scope: build
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        scope: build
+        sync: false
+      - key: SUPABASE_URL
+        scope: build
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        scope: build
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://your-frontend-netlify-url.netlify.app,https://your-custom-domain.com
+      - key: RATE_LIMIT_WINDOW_MS
+        value: 900000
+      - key: RATE_LIMIT_MAX_REQUESTS
+        value: 100
